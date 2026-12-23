@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./LEGO Star Wars The Video Game.sh</path>
+    <name>LEGO Star Wars: The Video Game</name>
+    <image>./legostarwarsthevideogame/cover.jpg</image>
+    <desc>Native port via gc-recomp + Starlet. Requires own disc.</desc>
+    <releasedate>20031107T000000</releasedate>
+    <developer>Nintendo EAD</developer>
+    <publisher>Nintendo</publisher>
+    <genre>Action</genre>
+  </game>
+</gameList>

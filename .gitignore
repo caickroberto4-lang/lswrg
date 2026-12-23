@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+*.aarch64
+main.dol
+
+# Disc images (too large for git)
+gamefiles/*.rvz
+gamefiles/*.iso
+gamefiles/*.gcm
+
+# Saves and cache
+saves/
+cache/
+
+# OS files
+.DS_Store
+Thumbs.db

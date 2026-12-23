@@ -1,0 +1,33 @@
+{
+  "version": 4,
+  "name": "legostarwarsthevideogame.zip",
+  "items": [
+    "LEGO Star Wars The Video Game.sh",
+    "legostarwarsthevideogame"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "LEGO Star Wars: The Video Game",
+    "porter": [
+      "YourName"
+    ],
+    "desc": "A native port of LEGO Star Wars: The Video Game: the game's code is translated from your own disc on the device and runs on gc-recomp and Starlet.",
+    "desc_md": null,
+    "inst": "Copy your own disc image of LEGO Star Wars: The Video Game (GL5E4F) as .iso, .gcm or .rvz to the legostarwarsthevideogame/gamefiles folder, next to the launcher in your ports folder. The first launch translates the game's code from the disc, which takes a few minutes.",
+    "inst_md": null,
+    "genres": [
+      "action"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": true,
+    "runtime": [],
+    "store": [],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": "2.27"
+  }
+}
