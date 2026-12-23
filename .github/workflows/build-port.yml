@@ -2,6 +2,11 @@ name: Build LEGO Star Wars Native Port
 
 on:
   workflow_dispatch:  # Manual trigger
+    inputs:
+      release_tag:
+        description: 'Tag da release com o .rvz (ex: game-disc-v1). Deixe vazio para latest.'
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -28,12 +33,35 @@ jobs:
           sudo apt-get install -y \
             git cmake g++ meson ninja-build \
             dolphin-emu \
-            wget ca-certificates
+            wget ca-certificates gh
 
       - name: Set up port directory
         run: |
           PORT_DIR="${{ github.workspace }}/legostarwarsthevideogame"
           echo "PORT_DIR=$PORT_DIR" >> $GITHUB_ENV
+
+      - name: Download disc image from Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+        run: |
+          PORT_DIR="${PORT_DIR}"
+          mkdir -p "${PORT_DIR}/gamefiles"
+
+          if [ -n "$RELEASE_TAG" ]; then
+            echo "Baixando da release: $RELEASE_TAG"
+            gh release download "$RELEASE_TAG" --repo="${{ github.repository }}" --dir="${PORT_DIR}/gamefiles" --pattern="*.rvz" --pattern="*.iso" --pattern="*.gcm"
+          else
+            echo "Baixando da release mais recente..."
+            gh release download --repo="${{ github.repository }}" --dir="${PORT_DIR}/gamefiles" --pattern="*.rvz" --pattern="*.iso" --pattern="*.gcm"
+          fi
+
+          RVZ_FILE=$(find "${PORT_DIR}/gamefiles" -name "*.rvz" -o -name "*.iso" -o -name "*.gcm" | head -1)
+          if [ -z "$RVZ_FILE" ]; then
+            echo "::error::Nenhuma imagem de disco encontrada na release. Crie uma release e anexe o .rvz/.iso/.gcm"
+            exit 1
+          fi
+          echo "Disco encontrado: $RVZ_FILE"
 
       - name: Clone gc-recomp
         run: |
@@ -63,17 +91,13 @@ jobs:
       - name: Extract main.dol from RVZ
         run: |
           RVZ_FILE=$(find "${PORT_DIR}/gamefiles" -name "*.rvz" -o -name "*.iso" -o -name "*.gcm" | head -1)
-          if [ -z "$RVZ_FILE" ]; then
-            echo "::error::No disc image found in gamefiles/"
-            exit 1
-          fi
-          echo "Found: $RVZ_FILE"
+          echo "Extraindo main.dol de: $RVZ_FILE"
           dolphin-emu-nogui -e "$RVZ_FILE" --extract-main-dol "${PORT_DIR}/main.dol"
           if [ ! -f "${PORT_DIR}/main.dol" ]; then
-            echo "::error::Failed to extract main.dol"
+            echo "::error::Falha ao extrair main.dol"
             exit 1
           fi
-          echo "main.dol extracted successfully"
+          echo "main.dol extraído com sucesso"
 
       - name: Run gc-recomp translate
         run: |
